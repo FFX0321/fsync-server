@@ -57,7 +57,7 @@ jobs:
         run: |
           mkdir installer
           cp setup.mjs installer/
-          sed "s|ghcr.io/f2x0321/fsync-server:[0-9.]*|$IMAGE@$DIGEST|" compose.yaml > installer/compose.yaml
+          sed "s|ghcr.io/ffx0321/fsync-server:[0-9.]*|$IMAGE@$DIGEST|" compose.yaml > installer/compose.yaml
           grep -F "$IMAGE@$DIGEST" installer/compose.yaml
           (cd installer && node setup.mjs && docker compose down && zip ../FSync-Server-install.zip compose.yaml setup.mjs)
           if ! gh release view "v$VERSION" >/dev/null 2>&1; then
