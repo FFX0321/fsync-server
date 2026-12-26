@@ -1,6 +1,6 @@
 services:
   sync-server:
-    image: ${FSYNC_IMAGE:-ghcr.io/f2x0321/fsync-server:0.2.0}
+    image: ${FSYNC_IMAGE:-ghcr.io/ffx0321/fsync-server:0.2.0}
     container_name: obsidian-sync-server
     restart: unless-stopped
     environment:
