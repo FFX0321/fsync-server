@@ -1,0 +1,21 @@
+{
+  "name": "fsync-server",
+  "version": "0.2.0",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "description": "Single-user, versioned file storage API for an Obsidian sync service",
+  "scripts": {
+    "local": "npm run build && node setup.mjs --local",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/server.js",
+    "test": "npm run build && node --test dist/test/server.test.js test/setup.test.mjs"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.4.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.10.0",
+    "typescript": "^5.9.3"
+  }
+}
