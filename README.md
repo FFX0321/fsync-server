@@ -8,15 +8,17 @@ Install the FSync plugin separately on each device.
 
 ## Interactive setup
 
-Download FSync-Server-install.zip from GitHub Releases. Extract both files (compose.yaml and setup.mjs) together outside your vault. On upgrades replace just these files in the existing directory. The installer downloads a prebuilt image from GHCR. Keep .env and data/ private.
+FSync Server requires a Linux server, Git, Docker Compose v2, and Node.js 24 or later.
 
-Open a terminal in the folder containing setup.mjs on your Linux server with Node.js 24 and Docker Compose v2. Run:
+Open a terminal on the server and run:
 
 ```sh
+git clone https://github.com/FFX0321/fsync-server
+cd fsync-server
 node setup.mjs
 ```
 
-Choose a language and confirm with **y**. Only the FSync API starts. Docker maps 127.0.0.1:1717 to port 3000 in the container. Existing credentials and data are reused. Older FSYNC_DOMAIN values are ignored. No external access is configured.
+Follow the prompts and confirm with **y** when asked. The setup starts only the FSync API. The default local address is `http://127.0.0.1:1717`. To connect from another device, use an address reachable from that device. The setup does not configure public internet access or a reverse proxy. After setup, inspect the API token with `nano .env` if you need to enter it manually in the plugin. Skip that step when using the private setup code. Keep both secret. For plugin setup, see the [FSync plugin repository](https://github.com/FFX0321/fsync-plugin).
 
 ## Connect Obsidian
 
@@ -53,19 +55,17 @@ FSync는 본인 기기끼리 하나의 볼트를 동기화합니다. 이미 서�
 
 ### 서버 설치
 
-GitHub Releases의 FSync-Server-install.zip에서 compose.yaml과 setup.mjs를 같은 폴더에 풉니다. 기존 설치라면 이 두 파일만 교체하고 .env와 data는 보관하세요. 설치할 때 GHCR에서 이미지를 내려받습니다.
+FSync 서버를 실행하려면 Linux 서버, Git, Docker Compose v2, Node.js 24 이상이 필요합니다.
 
-최초 공개 전에는 전체 서버 소스에서 `node setup.mjs --build`를 실행하세요. 배포자는 .github 폴더를 포함한 서버 소스를 저장소 최상위에 올리고 v0.2.0 태그를 푸시하세요. 워크플로가 이미지와 설치 ZIP을 게시하면 GHCR 패키지를 Public으로 설정하세요.
-
-Linux 서버에 Node.js 24와 Docker Compose v2가 필요합니다. 압축을 풀고 볼트 밖의 `setup.mjs`가 있는 폴더에서 다음 명령을 실행하세요.
+서버 터미널을 열고 아래 명령을 차례대로 실행하세요.
 
 ```sh
+git clone https://github.com/FFX0321/fsync-server
+cd fsync-server
 node setup.mjs
 ```
 
-1. **2**를 입력해 한국어를 선택합니다.
-2. **y**를 입력하세요. Docker에서 FSync 서버만 시작합니다. 주소는 `http://127.0.0.1:1717`입니다. 기존 .env와 data는 유지하며 이전 도메인 설정은 무시합니다. 외부에는 공개하지 않습니다.
-3. 출력된 연결 코드는 서버와 같은 컴퓨터에서만 사용하세요.
+안내에 따라 설정 언어를 고르고 확인 메시지에 **y**를 입력합니다. Docker에서 FSync API만 시작되며 기본 로컬 주소는 `http://127.0.0.1:1717`입니다. 다른 기기에서 연결하려면 그 기기에서 접근 가능한 주소를 사용하세요. 이 설정은 외부 인터넷 공개나 리버스 프록시를 구성하지 않습니다. API 토큰을 직접 입력하려면 설정 후 `nano .env`에서 확인하세요. 비공개 연결 코드를 사용한다면 생략해도 됩니다. 토큰과 연결 코드는 비밀 정보이므로 공유하지 마세요. 플러그인 연결 방법은 [FSync 플러그인 저장소](https://github.com/FFX0321/fsync-plugin)를 참고하세요.
 
 ### 기기 연결
 
