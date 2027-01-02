@@ -36,4 +36,4 @@ node setup.mjs
 nano .env
 ```
 
-Copyright © 2026 F2X0321. [GNU GPL version 3 only](LICENSE).
+Copyright © 2027 F2X0321. [GNU GPL version 3 only](LICENSE).

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright 2026 F2X0321
+// Copyright 2027 F2X0321
 import { createInterface } from "node:readline/promises";
 
 export async function wizard(ask, saved, print = console.log) {
